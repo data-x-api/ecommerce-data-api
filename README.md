@@ -140,6 +140,7 @@ curl -G "https://api.dataxapi.com/v1/alibaba_1688/products/search" \
 | 脚本 | 做什么 | 先看要花多少 |
 |---|---|---|
 | [price_compare.py](examples/price_compare.py) | 同一个词查几个平台，按价格排好存成 CSV，打印每个平台的最低价和中位价 | `cd examples && python3 price_compare.py 蓝牙耳机 --site jd,alibaba_1688,xianyu` |
+| [price_watch.py](examples/price_watch.py) | 按商品编号每天查京东、1688、闲鱼里固定的几件，和上一次比，写出涨跌（清单怎么写见 [教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/price-monitoring-taobao-jd-1688-xianyu.md)） | `cd examples && python3 price_watch.py watch.txt` |
 
 ## 接进 AI（MCP）
 
@@ -206,4 +207,4 @@ No platform account, cookie or QR login. Paid per call from $0.0003; errors are 
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 ea44f42ed77d55ed、价格版本 123；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>

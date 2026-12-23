@@ -71,13 +71,14 @@ def main() -> None:
         return
     need_key(SIGN_UP)
 
-    api, rows = Api(SOURCE), []
+    api, rows, failed = Api(SOURCE), [], []
     for site in sites:
         name, endpoint, price_cap = SITES[site]
         try:
             items = (api.call(endpoint, query=args.query, max_price=price_cap).get("data") or {}).get("items") or []
         except ApiError as error:
             print(f"{name}：没取到，{error}", file=sys.stderr)
+            failed.append(name)
             continue
         kept = [i for i in items if all(m.lower() in str(i.get("title") or "").lower() for m in args.must)]
         priced = [(number(i.get("price")), i) for i in kept]
@@ -90,12 +91,16 @@ def main() -> None:
         line = "；".join(f"{c} 最低 {min(v)}、中位 {statistics.median(v)}（{len(v)} 件）" for c, v in by_currency.items())
         print(f"{name}：{len(items)} 件，留下 {len(kept)} 件。{line or '没有带价格的商品'}")
 
+    if failed and not rows:
+        sys.exit(f"一个平台都没取到，没有写 {args.out}。稍后再跑。")
     with Path(args.out).open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["平台", "价格", "货币", "标题", "链接", "编号"])
         for name, price, i in rows:
             writer.writerow([name, "" if price is None else price, i.get("currency") or "", safe(i.get("title")), i.get("url") or "", i.get("id") or i.get("product_id") or ""])
     print(f"写了 {len(rows)} 行到 {args.out}，实际花费 ${api.charged}。")
+    if failed:
+        sys.exit(f"表里没有{'、'.join(failed)}：这次没取到，不是没有商品。")
 
 
 if __name__ == "__main__":
