@@ -20,7 +20,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key, say
+from dataxapi import Api, ApiError, cell, need_key, say
 
 SOURCE = say("gh-ebay-sold", "gh-ebay-sold-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -78,7 +78,7 @@ def main() -> None:
         if item.get("price") is not None:
             rows.append([group_of(title, str(ext.get("condition") or ""), must, skip, kit, faulty), Decimal(str(item["price"])), item.get("currency") or "",
                          (ext.get("sold_at") or "")[:10], ext.get("condition") or "", say("是", "yes") if ext.get("best_offer_accepted") else "",
-                         "'" + title if title.startswith(("=", "+", "-", "@")) else title, item.get("url") or "", item.get("id") or ""])
+                         cell(title), item.get("url") or "", item.get("id") or ""])
     if not rows:
         sys.exit(say(f"没有带价格的成交记录，换个词试试。实际花费 ${api.charged}。", f"No sale with a price; try other words. Charged ${api.charged}."))
     rows.sort(key=lambda r: (GROUPS.index(r[0]), r[1]))

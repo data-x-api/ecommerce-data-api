@@ -19,7 +19,7 @@ import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key, say
+from dataxapi import Api, ApiError, cell, need_key, say
 
 SOURCE = say("gh-ecommerce-data-api", "gh-ecommerce-data-api-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -45,12 +45,6 @@ def number(value) -> Decimal | None:
         return Decimal(str(value).replace(",", "")) if value not in (None, "") else None
     except InvalidOperation:
         return None
-
-
-def safe(value) -> str:
-    """Excel 会把 = + - @ 开头的文字当公式，前面加个引号。"""
-    text = "" if value is None else str(value)
-    return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) else text
 
 
 def main() -> None:
@@ -101,7 +95,7 @@ def main() -> None:
         writer = csv.writer(f)
         writer.writerow(say("平台 价格 货币 标题 链接 编号", "site price currency title link id").split())
         for name, price, i in rows:
-            writer.writerow([name, "" if price is None else price, i.get("currency") or "", safe(i.get("title")), i.get("url") or "", i.get("id") or i.get("product_id") or ""])
+            writer.writerow([name, "" if price is None else price, i.get("currency") or "", cell(i.get("title")), i.get("url") or "", i.get("id") or i.get("product_id") or ""])
     print(say(f"写了 {len(rows)} 行到 {args.out}，实际花费 ${api.charged}。", f"{len(rows)} rows written to {args.out}. Charged ${api.charged}."))
     if failed:
         sys.exit(say(f"表里没有{'、'.join(failed)}：这次没取到，不是没有商品。", f"Missing from the table: {', '.join(failed)}. Not fetched this time; it does not mean there are no products."))

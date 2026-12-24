@@ -23,7 +23,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key, say
+from dataxapi import Api, ApiError, cell, need_key, say
 
 SOURCE = say("gh-price-watch", "gh-price-watch-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -98,7 +98,7 @@ def main() -> None:
             now = Decimal(str(item["price"]))
             title = str(item.get("title") or "")
             writer.writerow(dict(zip(COLUMNS, [today, name, number, note, now, item.get("currency") or "",
-                                               "'" + title if title.startswith(("=", "+", "-", "@")) else title, item.get("url") or ""])))
+                                               cell(title), item.get("url") or ""])))
             f.flush()  # 查到一件存一件，中途断了不用重查
             before = [r for r in past if (r[SITE], r[ID]) == (name, number) and r[PRICE]]
             if not before:
