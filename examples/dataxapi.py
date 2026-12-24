@@ -18,7 +18,12 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 BASE = os.environ.get("DATAXAPI_API_BASE", "https://api.dataxapi.com").rstrip("/") + "/v1/"
+EN = "--english" in sys.argv[1:]  # 脚本加了 --english，屏幕输出和表头就用英文
 LIST_PARAMS = {"ids", "keywords"}  # 带这两个参数时用 POST 和 JSON 请求体
+
+
+def say(zh: str, en: str) -> str:
+    return en if EN else zh
 
 
 class ApiError(Exception):
@@ -76,16 +81,17 @@ class Api:
                 else:
                     if answer.get("charged") is True:
                         self.charged += Decimal(str(answer.get("amount") or 0))
-                    failed = ApiError(answer.get("message_zh") or answer.get("message") or f"HTTP {error.code}")
+                    failed = ApiError(answer.get(say("message_zh", "message")) or answer.get("message") or f"HTTP {error.code}")
                     failed.code = answer.get("code")
                     raise failed from error
             except (OSError, ValueError, HTTPException) as error:  # 断线，或回答没收全：用同一个编号再要一次
                 if last:
-                    raise ApiError(f"没收到完整回答：{error}。这一次扣没扣，在控制台的用量里看") from error
+                    raise ApiError(say(f"没收到完整回答：{error}。这一次扣没扣，在控制台的用量里看", f"no complete answer received: {error}. Whether it was charged is in your console, under usage")) from error
             time.sleep(wait)
         raise AssertionError
 
 
 def need_key(sign_up: str) -> None:
     if not os.environ.get("DATAXAPI_API_KEY"):
-        sys.exit(f"先设置 DATAXAPI_API_KEY。还没有 Key：{sign_up}（免费试用最多 333 次，不用绑卡）")
+        sys.exit(say(f"先设置 DATAXAPI_API_KEY。还没有 Key：{sign_up}（免费试用最多 333 次，不用绑卡）",
+                     f"Set DATAXAPI_API_KEY first. No key yet: {sign_up.replace('/zh/', '/')} (free trial of up to 333 calls, no card)"))

@@ -5,7 +5,9 @@
     python3 price_compare.py 蓝牙耳机 --site jd,alibaba_1688,xianyu --yes    # 真跑
     python3 price_compare.py "logitech m185" --site amazon,ebay --must m185 --yes
 
---must 只留标题里含这个词的商品，用来去掉配件和不相干的型号。出错不收费。只用 Python 标准库，3.9 以上。
+--must 只留标题里含这个词的商品，用来去掉配件和不相干的型号。出错不收费。
+English output: add --english, e.g. python3 price_compare.py "logitech m185" --site amazon,ebay --must m185 --english
+只用 Python 标准库，3.9 以上。
 """
 
 from __future__ import annotations
@@ -17,22 +19,22 @@ import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key
+from dataxapi import Api, ApiError, need_key, say
 
-SOURCE = "gh-ecommerce-data-api"
+SOURCE = say("gh-ecommerce-data-api", "gh-ecommerce-data-api-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
 # 平台：名字、接口、一页多少钱（美元，2026-12-23）。这个数也是单次限价：涨价了会拒绝执行、不扣费，
 # 照 https://dataxapi.com/prices.json 改这里就行。
 SITES = {
-    "taobao": ("淘宝", "taobao.products.search", "0.03"),
-    "jd": ("京东", "jd.products.search", "0.02"),
+    "taobao": (say("淘宝", "Taobao"), "taobao.products.search", "0.03"),
+    "jd": (say("京东", "JD.com"), "jd.products.search", "0.02"),
     "alibaba_1688": ("1688", "alibaba_1688.products.search", "0.002"),
-    "xianyu": ("闲鱼", "xianyu.products.search", "0.02"),
-    "amazon": ("亚马逊美国站", "amazon.enhanced.products.search", "0.00594"),
+    "xianyu": (say("闲鱼", "Xianyu"), "xianyu.products.search", "0.02"),
+    "amazon": (say("亚马逊美国站", "Amazon US"), "amazon.enhanced.products.search", "0.00594"),
     "ebay": ("eBay", "ebay.products.search", "0.0003"),
     "walmart": ("Walmart", "walmart.products.search", "0.003"),
     "etsy": ("Etsy", "etsy.products.search", "0.002"),
-    "aliexpress": ("速卖通", "aliexpress.products.search", "0.002"),
+    "aliexpress": (say("速卖通", "AliExpress"), "aliexpress.products.search", "0.002"),
     "temu": ("Temu", "temu.products.search", "0.003"),
     "shopee": ("Shopee", "shopee.products.search", "0.015"),
 }
@@ -52,22 +54,24 @@ def safe(value) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="同一个词查几个电商平台的价格")
-    parser.add_argument("query", help="搜索词")
-    parser.add_argument("--site", default="jd,alibaba_1688,xianyu", help="逗号分隔：" + ",".join(SITES))
-    parser.add_argument("--must", action="append", default=[], help="标题里必须有的词，可以写多次")
+    parser = argparse.ArgumentParser(description=say("同一个词查几个电商平台的价格", "Search one keyword on several marketplaces and compare the prices"))
+    parser.add_argument("query", help=say("搜索词", "what to search for"))
+    parser.add_argument("--site", default="jd,alibaba_1688,xianyu", help=say("逗号分隔：", "comma-separated: ") + ",".join(SITES))
+    parser.add_argument("--must", action="append", default=[], help=say("标题里必须有的词，可以写多次", "keep only titles with this word; may be repeated"))
     parser.add_argument("--out", default="prices.csv")
-    parser.add_argument("--yes", action="store_true", help="确认调用（不加只报价）")
+    parser.add_argument("--yes", action="store_true", help=say("确认调用（不加只报价）", "make the calls (without it, only the price is shown)"))
+    parser.add_argument("--english", action="store_true", help="English output and CSV headers")
     args = parser.parse_args()
     sites = list(dict.fromkeys(s.strip() for s in args.site.split(",") if s.strip()))
     unknown = [s for s in sites if s not in SITES]
     if unknown:
-        parser.error(f"没有这个平台：{', '.join(unknown)}。可选：{', '.join(SITES)}")
+        parser.error(say(f"没有这个平台：{', '.join(unknown)}。可选：{', '.join(SITES)}", f"unknown site: {', '.join(unknown)}. Choose from: {', '.join(SITES)}"))
 
     total = sum(Decimal(SITES[s][2]) for s in sites)
-    print(f"{len(sites)} 个平台各一页：最多调用 {len(sites)} 次、${total}，出错不收费。")
+    print(say(f"{len(sites)} 个平台各一页：最多调用 {len(sites)} 次、${total}，出错不收费。",
+              f"{len(sites)} site(s), one page each: at most {len(sites)} calls, ${total}. Errors are not charged."))
     if not args.yes:
-        print("加 --yes 真跑。")
+        print(say("加 --yes 真跑。", "Add --yes to run it."))
         return
     need_key(SIGN_UP)
 
@@ -77,7 +81,7 @@ def main() -> None:
         try:
             items = (api.call(endpoint, query=args.query, max_price=price_cap).get("data") or {}).get("items") or []
         except ApiError as error:
-            print(f"{name}：没取到，{error}", file=sys.stderr)
+            print(say(f"{name}：没取到，{error}", f"{name}: not fetched, {error}"), file=sys.stderr)
             failed.append(name)
             continue
         kept = [i for i in items if all(m.lower() in str(i.get("title") or "").lower() for m in args.must)]
@@ -88,19 +92,19 @@ def main() -> None:
         for price, i in priced:
             if price is not None:
                 by_currency.setdefault(i.get("currency") or "?", []).append(price)
-        line = "；".join(f"{c} 最低 {min(v)}、中位 {statistics.median(v)}（{len(v)} 件）" for c, v in by_currency.items())
-        print(f"{name}：{len(items)} 件，留下 {len(kept)} 件。{line or '没有带价格的商品'}")
+        line = say("；", "; ").join(say(f"{c} 最低 {min(v)}、中位 {statistics.median(v)}（{len(v)} 件）", f"{c} lowest {min(v)}, median {statistics.median(v)} ({len(v)} priced)") for c, v in by_currency.items())
+        print(say(f"{name}：{len(items)} 件，留下 {len(kept)} 件。{line or '没有带价格的商品'}", f"{name}: {len(items)} found, {len(kept)} kept. {line or 'None has a price'}"))
 
     if failed and not rows:
-        sys.exit(f"一个平台都没取到，没有写 {args.out}。稍后再跑。")
+        sys.exit(say(f"一个平台都没取到，没有写 {args.out}。稍后再跑。", f"No site answered, so {args.out} was not written. Try again later."))
     with Path(args.out).open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["平台", "价格", "货币", "标题", "链接", "编号"])
+        writer.writerow(say("平台 价格 货币 标题 链接 编号", "site price currency title link id").split())
         for name, price, i in rows:
             writer.writerow([name, "" if price is None else price, i.get("currency") or "", safe(i.get("title")), i.get("url") or "", i.get("id") or i.get("product_id") or ""])
-    print(f"写了 {len(rows)} 行到 {args.out}，实际花费 ${api.charged}。")
+    print(say(f"写了 {len(rows)} 行到 {args.out}，实际花费 ${api.charged}。", f"{len(rows)} rows written to {args.out}. Charged ${api.charged}."))
     if failed:
-        sys.exit(f"表里没有{'、'.join(failed)}：这次没取到，不是没有商品。")
+        sys.exit(say(f"表里没有{'、'.join(failed)}：这次没取到，不是没有商品。", f"Missing from the table: {', '.join(failed)}. Not fetched this time; it does not mean there are no products."))
 
 
 if __name__ == "__main__":
