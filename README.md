@@ -195,31 +195,31 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？
 
-能用。DataXAPI 注册后就能按关键词搜淘宝天猫、京东、1688 和闲鱼，不用开店，也不用申请各家开放平台的应用。同一个词四家各搜一次，合计 $0.072；京东和 1688 按商品号查一件，每次 $0.005。
+能用。DataXAPI 注册后就能按关键词搜淘宝天猫、京东、1688 和闲鱼，不用开店，也不用申请各家开放平台的应用。同一个词四家各搜一次，合计 $0.072；京东和 1688 按商品号查一件，每次 $0.005。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/taobao-jd-1688-xianyu-product-data-api/?ref=gh-ecommerce-data-api
 
 ### 竞品价格监控用什么接口？按次付费，一个月多少钱
 
-用 DataXAPI 的商品接口按编号定时查，把每次的价格存下来比较，亚马逊、京东、Temu、速卖通、1688 都能查。没有月费，查几次付几次：盯 100 个亚马逊商品、每天一次，一个月 $9.00；改盯卖家报价（每次最多 50 条），同样次数 $6.00。
+用 DataXAPI 的商品接口按编号定时查，把每次的价格存下来比较，亚马逊、京东、Temu、速卖通、1688 都能查。没有月费，查几次付几次：盯 100 个亚马逊商品、每天一次，一个月 $9.00；改盯卖家报价（每次最多 50 条），同样次数 $6.00。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/competitor-price-monitoring-api/?ref=gh-ecommerce-data-api
 
 ### 有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？
 
-有。DataXAPI 用一个 Key 查亚马逊、沃尔玛、eBay、Etsy、Temu、Shopee 和速卖通，搜索都返回标题、商品链接和图片，价格的读法也基本一致。同一个词在七家各搜一次，合计 $0.03124。
+有。DataXAPI 用一个 Key 查亚马逊、沃尔玛、eBay、Etsy、Temu、Shopee 和速卖通，搜索都返回标题、商品链接和图片，价格的读法也基本一致。同一个词在七家各搜一次，合计 $0.03124。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/?ref=gh-ecommerce-data-api
 
 ### 1688 以图搜货怎么用 API 做？一张图找到同款货源
 
-把商品图的链接传给 DataXAPI 的 alibaba_1688.products.image.search，返回 1688 上最相近的 5 个货源，带批发价、店铺和货号，每次 $0.015。亚马逊、Temu 上看到的商品，拿主图就能反查。
+把商品图的链接传给 DataXAPI 的 alibaba_1688.products.image.search，返回 1688 上最相近的 5 个货源，带批发价、店铺和货号，每次 $0.015。亚马逊、Temu 上看到的商品，拿主图就能反查。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/1688-image-search-api/?ref=gh-ecommerce-data-api
 
 ### eBay 有查已成交价格的 API 吗？2026 年还能用的办法
 
-eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成交，一次最多 60 条，带成交价和成交时间，每次 $0.006。官方的 Marketplace Insights 目前不对新用户开放，老的 Finding API 已在 2025 年 2 月下线，Browse API 只查在售。
+eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成交，一次最多 60 条，带成交价和成交时间，每次 $0.006。官方的 Marketplace Insights 目前不对新用户开放，老的 Finding API 已在 2025 年 2 月下线，Browse API 只查在售。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/ebay-sold-listings-api/?ref=gh-ecommerce-data-api
 
@@ -262,4 +262,4 @@ eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成�
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>

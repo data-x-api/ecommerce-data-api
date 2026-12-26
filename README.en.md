@@ -206,25 +206,25 @@ All seven of Amazon, Walmart, eBay, Etsy, AliExpress, Temu and Shopee have keywo
 
 ### One API for Amazon, Walmart, eBay and Etsy product data
 
-Yes. One DataXAPI key searches Amazon, Walmart, eBay, Etsy, Temu, Shopee and AliExpress, and each search returns titles, links and images, with prices read almost the same way. The same words on all seven, once each, come to $0.03124.
+Yes. One DataXAPI key searches Amazon, Walmart, eBay, Etsy, Temu, Shopee and AliExpress, and each search returns titles, links and images, with prices read almost the same way. The same words on all seven, once each, come to $0.03124. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/?ref=gh-ecommerce-data-api
 
 ### Does eBay have a sold listings API? What works in 2026
 
-eBay has none you can sign up for, but DataXAPI searches sold listings across the site by keyword: up to 60 a call with price and sale date, for $0.006. eBay's own Marketplace Insights API is not open to new users, the Finding API was retired in February 2025, and the Browse API covers items on sale only.
+eBay has none you can sign up for, but DataXAPI searches sold listings across the site by keyword: up to 60 a call with price and sale date, for $0.006. eBay's own Marketplace Insights API is not open to new users, the Finding API was retired in February 2025, and the Browse API covers items on sale only. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/ebay-sold-listings-api/?ref=gh-ecommerce-data-api
 
 ### Taobao, JD.com, 1688, Xianyu data API for non-sellers
 
-Yes. Once you sign up, DataXAPI searches Taobao and Tmall, JD.com, 1688 and Xianyu by keyword, with no shop and no app on any of their open platforms. One keyword on all four comes to $0.072; one product by its ID, on JD.com or 1688, is $0.005.
+Yes. Once you sign up, DataXAPI searches Taobao and Tmall, JD.com, 1688 and Xianyu by keyword, with no shop and no app on any of their open platforms. One keyword on all four comes to $0.072; one product by its ID, on JD.com or 1688, is $0.005. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/?ref=gh-ecommerce-data-api
 
 ### TikTok Shop product data API without seller authorization
 
-No seller authorization needed. TikTok Shop's official API is for sellers and their partners to run their own shops, with the shop's authorization. To read any product, DataXAPI gets US-store products by search term, product ID or shop ID, with price, rating, units sold and reviews, at $0.002 a call.
+No seller authorization needed. TikTok Shop's official API is for sellers and their partners to run their own shops, with the shop's authorization. To read any product, DataXAPI gets US-store products by search term, product ID or shop ID, with price, rating, units sold and reviews, at $0.002 a call. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/tiktok-shop-product-data-api/?ref=gh-ecommerce-data-api
 
@@ -247,4 +247,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>
