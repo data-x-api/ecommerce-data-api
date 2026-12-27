@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-This e-commerce product data API from DataXAPI covers Amazon, eBay, Walmart, Etsy, AliExpress, Temu, Shopee, Shopify and TikTok Shop, and the Chinese marketplaces Taobao, JD.com, 1688 and Xianyu. Search by keyword or look up a product ID to get titles, prices, images and links as JSON, with sellers, variants and reviews on many of them. There are 54 endpoints from $0.0003 a call, and you need no seller or developer account. Errors are not charged.
+This e-commerce product data API from DataXAPI covers Amazon, eBay, Walmart, Etsy, AliExpress, Temu, Shopee, Shopify and TikTok Shop, and the Chinese marketplaces Taobao, JD.com, 1688 and Xianyu. Search by keyword or look up a product ID to get titles, prices, images and links as JSON, with sellers, variants and reviews on many of them. There are 55 endpoints from $0.0003 a call, and you need no seller or developer account. Errors are not charged.
 
 [Get a key](https://dataxapi.com/signin/?button=gh-ecommerce-data-api) ($0.10 of free trial credit, up to 333 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ecommerce-data-api) · [Use it from an AI (MCP)](#use-it-in-claude-cursor-or-chatgpt-mcp)
 
@@ -58,7 +58,7 @@ Step by step, with the output of real runs: [Track prices on Amazon, eBay, Walma
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 54 endpoints
+## All 55 endpoints
 
 ### Amazon
 
@@ -159,6 +159,12 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | [Douyin product reviews](https://dataxapi.com/apis/douyin/shop/products/reviews/list/?ref=gh-ecommerce-data-api) | Page through the buyers' reviews of a product of Douyin's shop by its ID or link, in the platform's order or newest first, all or only the good, middling, bad, with pictures or video, or followed up: text, time, variant bought, pictures, good or bad, helpful votes, views, follow-ups and the shop's reply. | $0.025 a call | `douyin.shop.products.reviews.list` |
 | [Kuaishou shop best sellers](https://dataxapi.com/apis/kuaishou/shop/products/trending/?ref=gh-ecommerce-data-api) | Get the 50 products selling best in Kuaishou shops now: title, price, images and shop ID. | $0.002 a call | `kuaishou.shop.products.trending` |
 
+### Other
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Google Shopping search](https://dataxapi.com/apis/google_search/products/search/?ref=gh-ecommerce-data-api) | Search Google Shopping by keyword: product title, current and original price, seller, rating, review count, image and link across stores, in 18 countries, up to 10 a call. Made for comparing prices. | $0.001 a call | `google_search.products.search` |
+
 ## Use it in Claude, Cursor or ChatGPT (MCP)
 
 Claude Code:
@@ -247,4 +253,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 974cce55a7e1570e, price book 184; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>

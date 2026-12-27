@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-不用开店、不用开放平台资质，按关键词或商品编号取淘宝、京东、1688、闲鱼、亚马逊、eBay 等平台的公开商品、价格、规格和评价，用来比价、选品和盯竞品。54 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ecommerce-data-api) Key 都能调，按次付费，$0.0003 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+不用开店、不用开放平台资质，按关键词或商品编号取淘宝、京东、1688、闲鱼、亚马逊、eBay 等平台的公开商品、价格、规格和评价，用来比价、选品和盯竞品。55 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ecommerce-data-api) Key 都能调，按次付费，$0.0003 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：注册送 $0.10 试用，在这里最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-ecommerce-data-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) · [接进 AI（MCP）](#接进-aimcp)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
@@ -65,7 +65,7 @@ print(result["meta"]["billing"]["amount"])
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，下一页用 `page.next_cursor`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 54 个接口
+## 全部 55 个接口
 
 ### 淘宝
 
@@ -166,6 +166,12 @@ print(result["meta"]["billing"]["amount"])
 | [抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/?ref=gh-ecommerce-data-api) | 按商品编号或商品链接一页一页取抖音商城一件商品的买家评价，可按综合或最新排，可只看好评、中评、差评、带图视频或有追评的：正文、评价时间、买的规格、晒图、好中差评、有用数、浏览数、追评和商家回复。 | $0.025 一次 | `douyin.shop.products.reviews.list` |
 | [快手小店热销榜](https://dataxapi.com/zh/apis/kuaishou/shop/products/trending/?ref=gh-ecommerce-data-api) | 取快手小店当前热销的 50 个商品：标题、价格、图片和店铺编号。 | $0.002 一次 | `kuaishou.shop.products.trending` |
 
+### 其他
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search/?ref=gh-ecommerce-data-api) | 按关键词搜 Google 购物，返回各家店的商品标题、现价和原价、店铺、评分和评价数、图片和链接，可选 18 个国家，一次最多 10 个，适合比价。 | $0.001 一次 | `google_search.products.search` |
+
 ## 接进 AI（MCP）
 
 Claude Code：
@@ -262,4 +268,4 @@ eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成�
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 974cce55a7e1570e、价格版本 184；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
