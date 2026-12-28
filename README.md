@@ -268,4 +268,4 @@ eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成�
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 974cce55a7e1570e、价格版本 184；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 1c94505808e40aac、价格版本 190；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
