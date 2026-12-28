@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 This e-commerce product data API from DataXAPI covers Amazon, eBay, Walmart, Etsy, AliExpress, Temu, Shopee, Shopify and TikTok Shop, and the Chinese marketplaces Taobao, JD.com, 1688 and Xianyu. Search by keyword or look up a product ID to get titles, prices, images and links as JSON, with sellers, variants and reviews on many of them. There are 55 endpoints from $0.0003 a call, and you need no seller or developer account. Errors are not charged.
 
-[Get a key](https://dataxapi.com/signin/?button=gh-ecommerce-data-api) ($0.10 of free trial credit, up to 333 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ecommerce-data-api) · [Use it from an AI (MCP)](#use-it-in-claude-cursor-or-chatgpt-mcp)
+[Get a key](https://dataxapi.com/signin/?button=gh-ecommerce-data-api) ($0.10 of free trial credit, up to 333 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ecommerce-data-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
 ## What you can do
 
@@ -17,6 +17,20 @@ This e-commerce product data API from DataXAPI covers Amazon, eBay, Walmart, Ets
 | Search Temu | [`temu.products.search`](https://dataxapi.com/apis/temu/products/search/?ref=gh-ecommerce-data-api) | $0.003 a call | [Read](https://github.com/data-x-api/dataxapi/blob/main/docs/guides/track-prices-amazon-ebay-walmart-temu.md) |
 | Search 1688 wholesale prices | [`alibaba_1688.products.search`](https://dataxapi.com/apis/alibaba_1688/products/search/?ref=gh-ecommerce-data-api) | $0.002 a call | [Read](https://github.com/data-x-api/dataxapi/blob/main/docs/guides/taobao-1688-jd-prices-without-a-seller-account.md) |
 | Search Taobao | [`taobao.products.search`](https://dataxapi.com/apis/taobao/products/search/?ref=gh-ecommerce-data-api) | $0.03 a call | [Read](https://github.com/data-x-api/dataxapi/blob/main/docs/guides/taobao-1688-jd-prices-without-a-seller-account.md) |
+
+## Let your AI use it: one command
+
+Works for Claude Code, Codex, Cursor and WorkBuddy. [Sign up](https://dataxapi.com/signin/?button=gh-ecommerce-data-api) (free trial, no card), install Node.js 20 or later, open the client once and quit it, then run:
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+Check the code in your browser and approve. There is no key to copy. It backs up your config and adds only the DataXAPI entry; add `--undo` to remove it. Open the client again and ask:
+
+> Compare the price of a JBL Go 4 on Amazon, eBay and Walmart, leaving out cases and used ones.
+
+Looking up endpoints and prices is free, so you can have it quote first. For other clients, see [manual setup](#use-it-in-claude-cursor-or-chatgpt-mcp).
 
 ## Quick start
 
@@ -167,7 +181,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 
 ## Use it in Claude, Cursor or ChatGPT (MCP)
 
-Claude Code:
+The one-command way is [above](#let-your-ai-use-it-one-command). To set it up by hand, get a key first. Claude Code:
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
@@ -253,4 +267,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 1c94505808e40aac, price book 190; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 9194569bbaff070c, price book 191; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>
