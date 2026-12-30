@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-This e-commerce product data API from DataXAPI covers Amazon, eBay, Walmart, Etsy, AliExpress, Temu, Shopee, Shopify and TikTok Shop, and the Chinese marketplaces Taobao, JD.com, 1688 and Xianyu. Search by keyword or look up a product ID to get titles, prices, images and links as JSON, with sellers, variants and reviews on many of them. There are 55 endpoints from $0.0003 a call, and you need no seller or developer account. Errors are not charged.
+This e-commerce product data API from DataXAPI covers Amazon, eBay, Walmart, Etsy, AliExpress, Temu, Shopee, Shopify and TikTok Shop, and the Chinese marketplaces Taobao, JD.com, 1688 and Xianyu. Search by keyword or look up a product ID to get titles, prices, images and links as JSON, with sellers, variants and reviews on many of them. There are 63 endpoints from $0.0003 a call, and you need no seller or developer account. Errors are not charged.
 
 [Get a key](https://dataxapi.com/signin/?button=gh-ecommerce-data-api) ($0.10 of free trial credit, up to 333 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ecommerce-data-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
@@ -72,7 +72,7 @@ Step by step, with the output of real runs: [Track prices on Amazon, eBay, Walma
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 55 endpoints
+## All 63 endpoints
 
 ### Amazon
 
@@ -150,6 +150,10 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | [1688 product details](https://dataxapi.com/apis/alibaba_1688/products/get/?ref=gh-ecommerce-data-api) | Look up a 1688 offer by ID or link: price, images, seller and units sold, and with view=full the minimum order, each variant's price and stock, ship-from and shipping fee. | $0.005 a call | `alibaba_1688.products.get` |
 | [1688 search by image](https://dataxapi.com/apis/alibaba_1688/products/image/search/?ref=gh-ecommerce-data-api) | Find similar offers on 1688 from the link of a product photo: the 5 closest, with price, seller and offer ID, and with view=full the minimum order when available. | $0.015 a call | `alibaba_1688.products.image.search` |
 | [1688 product reviews](https://dataxapi.com/apis/alibaba_1688/products/reviews/list/?ref=gh-ecommerce-data-api) | Get buyer reviews of a 1688 offer by ID or link: text, rating, the variant bought and date. | $0.015 a call | `alibaba_1688.products.reviews.list` |
+| [1688 source factory search](https://dataxapi.com/apis/alibaba_1688/factories/search/?ref=gh-ecommerce-data-api) | Find about 20 factories per page with member IDs, locations, main products and ad flags. | $0.02 a call | `alibaba_1688.factories.search` |
+| [1688 factory profile](https://dataxapi.com/apis/alibaba_1688/factories/get/?ref=gh-ecommerce-data-api) | Check a 1688 factory’s status, staff, floor space, equipment, trade history and minimum order. | $0.003 a call | `alibaba_1688.factories.get` |
+| [1688 factory product list](https://dataxapi.com/apis/alibaba_1688/factories/products/list/?ref=gh-ecommerce-data-api) | List about 20 offers per factory page with MOQ, unit, volume prices and photos. | $0.015 a call | `alibaba_1688.factories.products.list` |
+| [Alibaba.com product details](https://dataxapi.com/apis/alibaba/products/get/?ref=gh-ecommerce-data-api) | Get volume pricing or SKU options, MOQ, origin, lead times and media by Alibaba.com ID or URL. | $0.002 a call | `alibaba.products.get` |
 
 ### Xianyu (Goofish) and Dewu (POIZON)
 
@@ -172,11 +176,15 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | [Douyin product detail](https://dataxapi.com/apis/douyin/shop/products/get/?ref=gh-ecommerce-data-api) | Get a product of Douyin's shop by its ID or link: title, current and original price in yuan, units sold, review count, main and detail pictures, shop, variant options, product properties, buyer protections, shipping and where it ships from. | $0.025 a call | `douyin.shop.products.get` |
 | [Douyin product reviews](https://dataxapi.com/apis/douyin/shop/products/reviews/list/?ref=gh-ecommerce-data-api) | Page through the buyers' reviews of a product of Douyin's shop by its ID or link, in the platform's order or newest first, all or only the good, middling, bad, with pictures or video, or followed up: text, time, variant bought, pictures, good or bad, helpful votes, views, follow-ups and the shop's reply. | $0.025 a call | `douyin.shop.products.reviews.list` |
 | [Kuaishou shop best sellers](https://dataxapi.com/apis/kuaishou/shop/products/trending/?ref=gh-ecommerce-data-api) | Get the 50 products selling best in Kuaishou shops now: title, price, images and shop ID. | $0.002 a call | `kuaishou.shop.products.trending` |
+| [Xiaohongshu storefront profile](https://dataxapi.com/apis/xiaohongshu/shop/sellers/get/?ref=gh-ecommerce-data-api) | Get the shop name, lifetime units sold, followers and rating using shop.id. | $0.045 a call | `xiaohongshu.shop.sellers.get` |
+| [Xiaohongshu shop inventory](https://dataxapi.com/apis/xiaohongshu/shop/sellers/products/list/?ref=gh-ecommerce-data-api) | List a shop’s SPUs, SKUs, sales and prices before and after coupons in default order. | $0.045 a call | `xiaohongshu.shop.sellers.products.list` |
 
 ### Other
 
 | Endpoint | What you get | Price | ID |
 |---|---|---|---|
+| [Pinduoduo product search](https://dataxapi.com/apis/pinduoduo/products/search/?ref=gh-ecommerce-data-api) | Search about 20 products per page with group and coupon prices, sales labels and an estimate flag. | $0.012 a call | `pinduoduo.products.search` |
+| [Pinduoduo subsidy batch check](https://dataxapi.com/apis/pinduoduo/products/subsidy/list/?ref=gh-ecommerce-data-api) | Check subsidies for 1–50 product IDs in one batch and get one flag per distinct ID in first-seen order, with unknown IDs marked false. | $0.012 a call | `pinduoduo.products.subsidy.list` |
 | [Google Shopping search](https://dataxapi.com/apis/google_search/products/search/?ref=gh-ecommerce-data-api) | Search Google Shopping by keyword: product title, current and original price, seller, rating, review count, image and link across stores, in 18 countries, up to 10 a call. Made for comparing prices. | $0.001 a call | `google_search.products.search` |
 
 ## Use it in Claude, Cursor or ChatGPT (MCP)
@@ -267,4 +275,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 567d45f03acc203c, price book 192; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 25282316053e765a, price book 196; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ecommerce-data-api) has the current ones.</sub>

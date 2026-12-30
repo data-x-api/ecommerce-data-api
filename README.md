@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-不用开店、不用开放平台资质，按关键词或商品编号取淘宝、京东、1688、闲鱼、亚马逊、eBay 等平台的公开商品、价格、规格和评价，用来比价、选品和盯竞品。55 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ecommerce-data-api) Key 都能调，按次付费，$0.0003 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+不用开店、不用开放平台资质，按关键词或商品编号取淘宝、京东、1688、闲鱼、亚马逊、eBay 等平台的公开商品、价格、规格和评价，用来比价、选品和盯竞品。63 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ecommerce-data-api) Key 都能调，按次付费，$0.0003 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：注册送 $0.10 试用，在这里最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-ecommerce-data-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
@@ -79,7 +79,7 @@ print(result["meta"]["billing"]["amount"])
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，下一页用 `page.next_cursor`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 55 个接口
+## 全部 63 个接口
 
 ### 淘宝
 
@@ -106,6 +106,10 @@ print(result["meta"]["billing"]["amount"])
 | [1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get/?ref=gh-ecommerce-data-api) | 用 1688 货号或链接查价格、图片、店铺和已售件数，加 view=full 带起订量、每个规格的单价和库存、发货地和运费。 | $0.005 一次 | `alibaba_1688.products.get` |
 | [1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/?ref=gh-ecommerce-data-api) | 用一张商品图的链接在 1688 找相似货源，返回最相近的 5 个：价格、店铺和货号，有起订量时加 view=full 查看。 | $0.015 一次 | `alibaba_1688.products.image.search` |
 | [1688 商品评价](https://dataxapi.com/zh/apis/alibaba_1688/products/reviews/list/?ref=gh-ecommerce-data-api) | 用 1688 货号或链接取买家评价：正文、星级、购买的规格和发表时间。 | $0.015 一次 | `alibaba_1688.products.reviews.list` |
+| [1688 源头工厂搜索](https://dataxapi.com/zh/apis/alibaba_1688/factories/search/?ref=gh-ecommerce-data-api) | 按产品关键词找源头工厂，返回店名、工厂会员号、所在地、主营和推广标记，每次一页约 20 家，保留原始顺序。 | $0.02 一次 | `alibaba_1688.factories.search` |
+| [1688 工厂资质档案](https://dataxapi.com/zh/apis/alibaba_1688/factories/get/?ref=gh-ecommerce-data-api) | 用会员编号核对一家店的工厂标记、成立日、诚信通年限、员工、面积、产线设备、加工方式、年交易额档位和起订量。 | $0.003 一次 | `alibaba_1688.factories.get` |
+| [1688 工厂在售商品](https://dataxapi.com/zh/apis/alibaba_1688/factories/products/list/?ref=gh-ecommerce-data-api) | 按工厂会员号取一页在售商品，约 20 件，带起订量、单位、阶梯价和图片，用 id 直接查 1688 商品详情。 | $0.015 一次 | `alibaba_1688.factories.products.list` |
+| [阿里巴巴国际站商品详情](https://dataxapi.com/zh/apis/alibaba/products/get/?ref=gh-ecommerce-data-api) | 传国际站搜索返回的商品编号或链接，查阶梯价或规格选项、起订量、单位、币种、发货地、备货天数和图视频，报价不含目的地运费。 | $0.002 一次 | `alibaba.products.get` |
 
 ### 闲鱼和得物
 
@@ -179,11 +183,15 @@ print(result["meta"]["billing"]["amount"])
 | [抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/?ref=gh-ecommerce-data-api) | 按商品编号或商品链接取抖音商城的一件商品：标题、现价和原价（人民币）、已售件数、评价数、主图和详情图、店铺、规格选项、商品属性、保障服务、运费和发货地。 | $0.025 一次 | `douyin.shop.products.get` |
 | [抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/?ref=gh-ecommerce-data-api) | 按商品编号或商品链接一页一页取抖音商城一件商品的买家评价，可按综合或最新排，可只看好评、中评、差评、带图视频或有追评的：正文、评价时间、买的规格、晒图、好中差评、有用数、浏览数、追评和商家回复。 | $0.025 一次 | `douyin.shop.products.reviews.list` |
 | [快手小店热销榜](https://dataxapi.com/zh/apis/kuaishou/shop/products/trending/?ref=gh-ecommerce-data-api) | 取快手小店当前热销的 50 个商品：标题、价格、图片和店铺编号。 | $0.002 一次 | `kuaishou.shop.products.trending` |
+| [小红书店铺详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/get/?ref=gh-ecommerce-data-api) | 用商城商品搜索或详情里的 shop.id 查店名、累计售出件数、粉丝和评分，按店计费。 | $0.045 一次 | `xiaohongshu.shop.sellers.get` |
+| [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list/?ref=gh-ecommerce-data-api) | 按店铺编号取一页商品，分开给商品组和规格号、原展示价、券后展示价及销量，按综合排序，续页沿用同一店号和游标。 | $0.045 一次 | `xiaohongshu.shop.sellers.products.list` |
 
 ### 其他
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
+| [拼多多商品搜索](https://dataxapi.com/zh/apis/pinduoduo/products/search/?ref=gh-ecommerce-data-api) | 按关键词搜一页约 20 件商品，分开返回拼单价、券后展示价、销量原文、展示销量与估算标记，可用商品号批查百亿补贴。 | $0.012 一次 | `pinduoduo.products.search` |
+| [拼多多百亿补贴批量查询](https://dataxapi.com/zh/apis/pinduoduo/products/subsidy/list/?ref=gh-ecommerce-data-api) | 每批查 1 至 50 个商品号是否在当前百亿补贴池，按首次出现顺序去重，每个不同编号返回一项，整批计费，不存在的商品号也标为 false。 | $0.012 一次 | `pinduoduo.products.subsidy.list` |
 | [Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search/?ref=gh-ecommerce-data-api) | 按关键词搜 Google 购物，返回各家店的商品标题、现价和原价、店铺、评分和评价数、图片和链接，可选 18 个国家，一次最多 10 个，适合比价。 | $0.001 一次 | `google_search.products.search` |
 
 ## 接进 AI（MCP）
@@ -282,4 +290,4 @@ eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成�
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 567d45f03acc203c、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ecommerce-data-api) 为准。</sub>
